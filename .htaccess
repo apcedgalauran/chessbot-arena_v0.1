@@ -1,0 +1,29 @@
+# Apache rewrite rules for ChessBot Arena
+# Enables clean API access
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /chessbot-arena/
+
+    # Don't rewrite existing files or directories
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Rewrite api/* to api/*.php
+    RewriteRule ^api/([a-z]+)$ api/$1.php [L,QSA]
+</IfModule>
+
+# Prevent directory listing
+Options -Indexes
+
+# Block access to sensitive files
+<FilesMatch "\.(sql|md|py|ino)$">
+    Require all denied
+</FilesMatch>
+
+# Block access to config and lib directories from web
+<IfModule mod_rewrite.c>
+    RewriteRule ^config/ - [F,L]
+    RewriteRule ^lib/ - [F,L]
+    RewriteRule ^stockfish/ - [F,L]
+</IfModule>
